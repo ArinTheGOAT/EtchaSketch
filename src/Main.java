@@ -9,4 +9,5 @@ public class Main {
     frame.setSize(1000,750);
     frame.setVisible(true);
     }
+
 }
