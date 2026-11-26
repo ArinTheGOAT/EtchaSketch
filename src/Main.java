@@ -12,11 +12,16 @@ public class Main {
     DrawPanel panel = new DrawPanel();
     frame.add(panel);
     frame.setVisible(true);
+    panel.requestFocusInWindow();
     }
 
     static class DrawPanel extends JPanel {
+        int x = 500;
+        int y = 375;
+
         DrawPanel() {
             setBackground(Color.BLACK);
+            setFocusable(true);
         }
     }
 }
