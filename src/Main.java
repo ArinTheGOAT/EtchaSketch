@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.image.BufferedImage;
 
 public class Main {
     public static void main(String[] args){
@@ -21,6 +22,7 @@ public class Main {
     static class DrawPanel extends JPanel {
         int x = 500;
         int y = 375;
+        BufferedImage canvas = new BufferedImage(1000, 750, BufferedImage.TYPE_INT_RGB);
 
         DrawPanel() {
             setBackground(Color.BLACK);
@@ -29,6 +31,9 @@ public class Main {
             addKeyListener(new KeyAdapter() {
                 @Override
                 public void keyPressed(KeyEvent e) {
+                    int oldX = x;
+                    int oldY = y;
+
                     if (e.getKeyCode() == KeyEvent.VK_UP) {
                         y -= 5;
                     }
@@ -41,6 +46,11 @@ public class Main {
                     if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
                         x += 5;
                     }
+                    Graphics g = canvas.getGraphics();
+                    g.setColor(Color.WHITE);
+                    g.drawLine(oldX, oldY, x, y);
+                    g.dispose();
+
                     System.out.println(x + ", " + y);
                     repaint();
                 }
@@ -50,6 +60,7 @@ public class Main {
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
+            g.drawImage(canvas, 0, 0, null);
             g.setColor(Color.WHITE);
             g.fillOval(x - 3, y - 3, 6, 6);
         }
