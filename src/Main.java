@@ -1,6 +1,8 @@
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.Color;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class Main {
     public static void main(String[] args){
@@ -22,6 +24,25 @@ public class Main {
         DrawPanel() {
             setBackground(Color.BLACK);
             setFocusable(true);
+
+            addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_UP) {
+                        y -= 5;
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+                        y += 5;
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_LEFT) {
+                        x -= 5;
+                    }
+                    if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
+                        x += 5;
+                    }
+                    System.out.println(x + ", " + y);
+                }
+            });
         }
     }
 }
