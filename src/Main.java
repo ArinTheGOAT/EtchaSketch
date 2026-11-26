@@ -1,6 +1,7 @@
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.Color;
+import java.awt.Graphics;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
@@ -41,8 +42,16 @@ public class Main {
                         x += 5;
                     }
                     System.out.println(x + ", " + y);
+                    repaint();
                 }
             });
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            g.setColor(Color.WHITE);
+            g.fillOval(x - 3, y - 3, 6, 6);
         }
     }
 }
