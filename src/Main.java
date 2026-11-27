@@ -1,6 +1,8 @@
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.Color;
+import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -27,6 +29,14 @@ public class Main {
         DrawPanel() {
             setBackground(Color.BLACK);
             setFocusable(true);
+
+            setLayout(new FlowLayout(FlowLayout.LEFT));
+            JButton button1 = new JButton("Pen Color");
+            JButton button2 = new JButton("Background Color");
+            button1.setFocusable(false);
+            button2.setFocusable(false);
+            add(button1);
+            add(button2);
 
             addKeyListener(new KeyAdapter() {
                 @Override
