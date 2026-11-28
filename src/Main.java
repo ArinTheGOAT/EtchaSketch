@@ -1,4 +1,5 @@
 import javax.swing.JButton;
+import javax.swing.JColorChooser;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.Color;
@@ -24,7 +25,8 @@ public class Main {
     static class DrawPanel extends JPanel {
         int x = 500;
         int y = 375;
-        BufferedImage canvas = new BufferedImage(1000, 750, BufferedImage.TYPE_INT_RGB);
+        BufferedImage canvas = new BufferedImage(1000, 750, BufferedImage.TYPE_INT_ARGB);
+        Color penColor = Color.WHITE;
 
         DrawPanel() {
             setBackground(Color.BLACK);
@@ -37,6 +39,21 @@ public class Main {
             button2.setFocusable(false);
             add(button1);
             add(button2);
+
+            button1.addActionListener(e -> {
+                Color chosen = JColorChooser.showDialog(this, "Pick a pen color", penColor);
+                if (chosen != null) {
+                    penColor = chosen;
+                    repaint();
+                }
+            });
+
+            button2.addActionListener(e -> {
+                Color chosen = JColorChooser.showDialog(this, "Pick a background color", getBackground());
+                if (chosen != null) {
+                    setBackground(chosen);
+                }
+            });
 
             addKeyListener(new KeyAdapter() {
                 @Override
@@ -57,7 +74,7 @@ public class Main {
                         x += 5;
                     }
                     Graphics g = canvas.getGraphics();
-                    g.setColor(Color.WHITE);
+                    g.setColor(penColor);
                     g.drawLine(oldX, oldY, x, y);
                     g.dispose();
 
@@ -71,7 +88,7 @@ public class Main {
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
             g.drawImage(canvas, 0, 0, null);
-            g.setColor(Color.WHITE);
+            g.setColor(penColor);
             g.fillOval(x - 3, y - 3, 6, 6);
         }
     }
