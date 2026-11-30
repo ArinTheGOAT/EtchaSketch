@@ -3,7 +3,6 @@ Name: Arin Kotiya
 Project Name: Hangman
 File Name: Main.java
 Pseudocode:
-
 */
 import javax.swing.JButton;
 import javax.swing.JColorChooser;
